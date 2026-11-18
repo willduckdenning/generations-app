@@ -56,12 +56,12 @@ export default function Onboarding() {
         {step === 0 ? (
           <Animated.View key="welcome" entering={FadeIn.duration(500)} exiting={FadeOut.duration(200)} style={styles.welcome}>
             <View style={styles.welcomeCenter}>
-              <Animated.Text entering={FadeInDown.delay(100)} style={[styles.brand, { color: c.primary }]}>Generations</Animated.Text>
+              <Animated.Text entering={FadeInDown.delay(100)} style={[styles.brand, { color: c.terracotta }]}>Generations</Animated.Text>
               <Animated.View entering={FadeInDown.delay(180).springify()} style={[styles.iconWrap, { backgroundColor: c.accent }]}>
                 <Image source={require('@/assets/images/icon.png')} style={styles.icon} contentFit="cover" accessibilityLabel="Generations giraffe mascot" />
               </Animated.View>
               <Animated.Text entering={FadeInDown.delay(280)} style={[styles.tagline, { color: c.foreground }]}>
-                Bridge the distance,{'\n'}strengthen the bond.
+                Bridge the distance,{'\n'}strengthen the bond
               </Animated.Text>
               <Animated.View entering={FadeInDown.delay(360)} style={styles.demoNote}>
                 <OnDevicePill />
@@ -152,9 +152,9 @@ const styles = StyleSheet.create({
   welcome: { flex: 1, justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, paddingBottom: 8, gap: 24 },
   welcomeCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22, width: '100%' },
   demoNote: { alignItems: 'center', gap: 8, maxWidth: 300 },
-  brand: { fontFamily: fonts.bodyBlack, fontSize: 34, letterSpacing: -0.5, textAlign: 'center' },
+  brand: { fontFamily: fonts.bodyBlack, fontSize: 36, letterSpacing: -0.5, textAlign: 'center' },
   hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, letterSpacing: -1 },
-  tagline: { fontFamily: fonts.bodyBlack, fontSize: 25, lineHeight: 33, textAlign: 'center', letterSpacing: -0.2 },
+  tagline: { fontFamily: fonts.bodyBlack, fontSize: 26, lineHeight: 34, textAlign: 'center', letterSpacing: -0.4 },
   sub: { fontFamily: fonts.body, fontSize: 17, lineHeight: 25 },
   deviceCard: { borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 },
   cta: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 60, borderRadius: 999 },

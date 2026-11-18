@@ -21,12 +21,7 @@ export default function FeedScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
-      <ScreenHeader eyebrow={profile?.circleName} title={greeting} right={
-        <Pressable onPress={() => router.push({ pathname: '/call/[id]', params: { id: GROUP_THREAD } })} accessibilityRole="button" accessibilityLabel="Call family" testID="home-call"
-          style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}>
-          <Feather name="phone" size={21} color={c.accentForeground} />
-        </Pressable>
-      } />
+      <ScreenHeader eyebrow={profile?.circleName} title={greeting} />
       {!ready ? <SkeletonFeed /> : (
         <FlatList
           data={posts}
@@ -35,6 +30,11 @@ export default function FeedScreen() {
           ListHeaderComponent={
             <View style={{ gap: 12, marginBottom: 2 }}>
               {saveError ? <Notice text={`Could not save: ${saveError}`} /> : null}
+              <PressScale onPress={() => router.push({ pathname: '/call/[id]', params: { id: GROUP_THREAD } })} style={[styles.callButton, { backgroundColor: c.accent }]}
+                accessibilityRole="button" accessibilityLabel="Call family" testID="home-call">
+                <Feather name="phone" size={19} color={c.accentForeground} />
+                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: c.accentForeground }}>Call family</Text>
+              </PressScale>
               <View style={styles.quickRow}>
                 {([
                   { k: 'text', label: 'Write', icon: 'edit-3' },
@@ -60,6 +60,7 @@ export default function FeedScreen() {
 }
 
 const styles = StyleSheet.create({
+  callButton: { alignSelf: 'flex-start', minHeight: 48, borderRadius: 24, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   quickRow: { flexDirection: 'row', gap: 10 },
   quick: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 54, borderRadius: 18 },
 });

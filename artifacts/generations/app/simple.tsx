@@ -55,14 +55,17 @@ export default function SimpleHome() {
             <Text style={{ fontFamily: fonts.display, fontSize: 28, color: c.foreground }} numberOfLines={1}>Hello, {profile?.name}</Text>
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 17, color: c.mutedForeground }} numberOfLines={1}>{profile?.circleName}</Text>
           </View>
-          <Pressable onPress={() => router.push({ pathname: '/call/[id]', params: { id: GROUP_THREAD } })} style={[styles.settings, { backgroundColor: c.accent }]} accessibilityRole="button" accessibilityLabel="Call family" testID="simple-call">
-            <Feather name="phone" size={22} color={c.accentForeground} />
-          </Pressable>
           <Pressable onPress={() => router.push('/settings')} style={[styles.settings, { backgroundColor: c.muted }]} accessibilityRole="button" accessibilityLabel="Settings" testID="simple-settings">
             <Feather name="settings" size={22} color={c.foreground} />
           </Pressable>
         </View>
-        <OnDevicePill large />
+        <View style={styles.headerMeta}>
+          <OnDevicePill large />
+          <Pressable onPress={() => router.push({ pathname: '/call/[id]', params: { id: GROUP_THREAD } })} style={[styles.callButton, { backgroundColor: c.accent }]} accessibilityRole="button" accessibilityLabel="Call family" testID="simple-call">
+            <Feather name="phone" size={20} color={c.accentForeground} />
+            <Text style={[styles.callText, { color: c.accentForeground }]}>Call family</Text>
+          </Pressable>
+        </View>
       </View>
 
       <FlatList
@@ -134,7 +137,10 @@ export default function SimpleHome() {
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: 20, paddingBottom: 10, gap: 12 },
+  headerMeta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   settings: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  callButton: { minHeight: 52, borderRadius: 26, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
+  callText: { fontFamily: fonts.bodyBlack, fontSize: 14 },
   reminderCard: { minHeight: 82, borderWidth: 1.5, borderRadius: 20, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
   reminderIcon: { width: 46, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   dock: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingTop: 14, borderTopWidth: 1 },

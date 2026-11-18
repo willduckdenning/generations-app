@@ -20,11 +20,11 @@ const colors = {
     muted: '#F1E6D0',
     mutedForeground: '#6E6A55',
 
-    accent: '#E9B33A',
+    accent: '#F3C447',
     accentForeground: '#2F2408',
 
-    terracotta: '#C8643B',
-    terracottaSoft: '#F6DCCB',
+    terracotta: '#D65F36',
+    terracottaSoft: '#F8DCCB',
     greenSoft: '#DCEBD9',
     goldSoft: '#FAEBC4',
 
