@@ -11,12 +11,12 @@ export function ScreenHeader({ eyebrow, title, left, right }: { eyebrow?: string
   return (
     <View style={[styles.wrap, { paddingTop: insets.top + webTop + 12 }]}>
       {left}
-      <View style={{ flex: 1, gap: 4 }}>
+      <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {eyebrow ? <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 13, letterSpacing: 0.6, color: c.terracotta }} numberOfLines={1}>{eyebrow.toUpperCase()}</Text> : null}
           <OnDevicePill />
         </View>
-        <Text style={{ fontFamily: fonts.display, fontSize: 32, letterSpacing: -0.6, color: c.foreground }} numberOfLines={1}>{title}</Text>
+        <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 32, letterSpacing: -0.4, flexShrink: 1, minWidth: 0, color: c.foreground }} numberOfLines={2}>{title}</Text>
       </View>
       {right}
     </View>
@@ -24,5 +24,5 @@ export function ScreenHeader({ eyebrow, title, left, right }: { eyebrow?: string
 }
 
 const styles = StyleSheet.create({
-  wrap: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingHorizontal: 20, paddingBottom: 12 },
+  wrap: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingBottom: 12 },
 });

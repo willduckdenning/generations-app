@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingBottom: 12 },
   locked: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28, gap: 14 },
   lockedIcon: { width: 70, height: 70, borderRadius: 35, alignItems: 'center', justifyContent: 'center' },
-  heading: { fontFamily: fonts.display, fontSize: 23 },
+  heading: { flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.display, fontSize: 23, lineHeight: 28 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
   cta: { alignSelf: 'stretch', minHeight: 54, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   intro: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', padding: 16, borderRadius: 18 },
@@ -228,6 +228,6 @@ const styles = StyleSheet.create({
   chatBubble: { maxWidth: '84%', borderWidth: 1, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10 },
   messageMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginHorizontal: 5, marginTop: 3 },
   composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
-  messageInput: { flex: 1, minHeight: 46, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 15, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 15 },
+  messageInput: { flex: 1, minWidth: 0, minHeight: 46, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 15, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 21, includeFontPadding: false, textAlign: 'left', textAlignVertical: 'top' },
   sendButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

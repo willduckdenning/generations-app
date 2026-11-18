@@ -35,7 +35,7 @@ function EditableField({ label, value, onSave, testID }: { label: string; value:
         </View>
       ) : (
         <PressScale onPress={() => { setDraft(value); setEditing(true); }} style={[styles.fieldRow, { backgroundColor: c.background }]} accessibilityLabel={`Edit ${label}`} testID={`${testID}-edit`}>
-          <Text style={{ flex: 1, fontFamily: fonts.bodyBold, fontSize: 18, color: c.foreground }}>{value}</Text>
+          <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 23, color: c.foreground }} numberOfLines={2}>{value}</Text>
           <Feather name="edit-2" size={18} color={c.primary} />
         </PressScale>
       )}
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   label: { fontFamily: fonts.bodyBold, fontSize: 13, letterSpacing: 0.4 },
   h: { fontFamily: fonts.display, fontSize: 20 },
   p: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
-  input: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 14, minHeight: 52, fontFamily: fonts.bodyBold, fontSize: 18 },
+  input: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, minHeight: 52, minWidth: 0, fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 24, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   fieldRow: { flexDirection: 'row', alignItems: 'center', borderRadius: 14, paddingHorizontal: 14, minHeight: 52 },
   smallBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, alignItems: 'center' },
   roleRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 16, minHeight: 56 },

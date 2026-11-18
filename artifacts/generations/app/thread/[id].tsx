@@ -144,5 +144,5 @@ const styles = StyleSheet.create({
   composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, gap: 8 },
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minHeight: 44, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 16 },
+  input: { flex: 1, minWidth: 0, minHeight: 44, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 16, lineHeight: 22, includeFontPadding: false, textAlign: 'left', textAlignVertical: 'top' },
 });

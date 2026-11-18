@@ -74,20 +74,20 @@ export default function FamilyScreen() {
             <View key={room.id} style={[styles.room, { backgroundColor: c.card, borderColor: active ? c.primary : c.border }]}>
               <View style={styles.roomHeading}>
                 <View style={[styles.roomIcon, { backgroundColor: c.greenSoft }]}><Feather name="users" size={20} color={c.primary} /></View>
-                <View style={{ flex: 1, gap: 3 }}>
-                  <Text style={{ fontFamily: fonts.display, fontSize: 20, color: c.foreground }}>{room.name}</Text>
-                  <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, color: c.mutedForeground }}>{room.members.length + 1} demo members · code {room.code}</Text>
+                  <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+                   <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 24, flexShrink: 1, color: c.foreground }} numberOfLines={2}>{room.name}</Text>
+                   <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 18, flexShrink: 1, color: c.mutedForeground }} numberOfLines={2}>{room.members.length + 1} demo members · code {room.code}</Text>
                 </View>
                 {active ? <Feather name="check-circle" size={22} color={c.primary} /> : null}
               </View>
               <View style={styles.row}>
                 {!active ? (
                   <PressScale onPress={() => openFamily(room)} style={[styles.action, { backgroundColor: c.primary }]} testID={`open-${room.id}`}>
-                    <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack }}>Open room</Text>
+                    <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack, flexShrink: 1, textAlign: 'center' }}>Open room</Text>
                   </PressScale>
                 ) : (
                   <PressScale onPress={() => router.replace(homeRouteFor(profile?.role ?? 'parent'))} style={[styles.action, { backgroundColor: c.primary }]} testID="go-to-family-home">
-                    <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack }}>Open family</Text>
+                    <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack, flexShrink: 1, textAlign: 'center' }}>Open family</Text>
                   </PressScale>
                 )}
                 <PressScale onPress={() => shareCode(room)} style={[styles.iconAction, { backgroundColor: c.goldSoft }]} accessibilityRole="button" accessibilityLabel={`Share room code ${room.code}`} testID={`share-${room.id}`}>
@@ -107,7 +107,7 @@ export default function FamilyScreen() {
             style={[styles.input, { color: c.foreground, backgroundColor: c.background, borderColor: c.border }]} accessibilityLabel="New family room name" testID="new-family-name" />
           <Text style={[styles.hint, { color: c.mutedForeground }]}>Creates a local demo room with labeled sample relatives and a shareable code.</Text>
           <PressScale onPress={create} style={[styles.action, { backgroundColor: c.primary }]} testID="create-family">
-            <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack }}>Create room</Text>
+            <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack, flexShrink: 1, textAlign: 'center' }}>Create room</Text>
           </PressScale>
         </View>
 
@@ -120,13 +120,13 @@ export default function FamilyScreen() {
             style={[styles.input, { color: c.foreground, backgroundColor: c.background, borderColor: c.border }]} accessibilityLabel="Family room code" testID="family-code" />
           <Text style={[styles.hint, { color: c.foreground }]}>For a preview, try the shared sample code GEN-DEMO. Other codes work only if that room was created on this device.</Text>
           <PressScale onPress={join} style={[styles.action, { backgroundColor: c.primary }]} testID="join-family">
-            <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack }}>Join room</Text>
+            <Text style={{ color: c.primaryForeground, fontFamily: fonts.bodyBlack, flexShrink: 1, textAlign: 'center' }}>Join room</Text>
           </PressScale>
         </View>
 
         <View style={[styles.note, { backgroundColor: c.terracottaSoft }]}>
           <Feather name="info" size={18} color={c.terracotta} />
-          <Text style={{ flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.foreground }}>
+          <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.foreground }}>
             Room codes are a prototype only. They are not registered with a server, so sharing a code cannot add someone on another phone yet.
           </Text>
         </View>
@@ -144,8 +144,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   panel: { borderWidth: 1, borderRadius: 22, padding: 16, gap: 12 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  sectionTitle: { fontFamily: fonts.display, fontSize: 20, flex: 1 },
-  input: { minHeight: 52, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, fontFamily: fonts.bodySemi, fontSize: 17 },
+  sectionTitle: { fontFamily: fonts.display, fontSize: 20, lineHeight: 24, flex: 1, minWidth: 0, flexShrink: 1 },
+  input: { minHeight: 52, minWidth: 0, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.bodySemi, fontSize: 17, lineHeight: 23, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   hint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19 },
   action: { minHeight: 48, borderRadius: 999, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
   iconAction: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },

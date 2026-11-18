@@ -101,7 +101,7 @@ export default function Compose() {
 }
 
 const styles = StyleSheet.create({
-  input: { minHeight: 130, borderWidth: 1.5, borderRadius: 20, padding: 16, fontFamily: fonts.bodySemi, fontSize: 18, textAlignVertical: 'top' },
+  input: { minHeight: 130, minWidth: 0, borderWidth: 1.5, borderRadius: 20, padding: 16, fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 25, includeFontPadding: false, textAlign: 'left', textAlignVertical: 'top' },
   preview: { width: '100%', aspectRatio: 4 / 3, borderRadius: 20 },
   remove: { position: 'absolute', top: 10, right: 10, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   audioBox: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 20, borderWidth: 1 },

@@ -56,14 +56,13 @@ export default function Onboarding() {
         {step === 0 ? (
           <Animated.View key="welcome" entering={FadeIn.duration(500)} exiting={FadeOut.duration(200)} style={styles.welcome}>
             <View style={styles.welcomeCenter}>
-              <Animated.Text entering={FadeInDown.delay(100)} style={[styles.brand, { color: c.terracotta }]}>Generations</Animated.Text>
-              <Animated.View entering={FadeInDown.delay(180).springify()} style={[styles.iconWrap, { backgroundColor: c.accent }]}>
-                <Image source={require('@/assets/images/icon.png')} style={styles.icon} contentFit="cover" accessibilityLabel="Generations giraffe mascot" />
+              <Animated.View entering={FadeInDown.delay(120).springify()} style={styles.logoWrap}>
+                <Image source={require('@/assets/images/generations-logo.png')} style={styles.logo} contentFit="contain" accessibilityLabel="Generations family logo" />
               </Animated.View>
-              <Animated.Text entering={FadeInDown.delay(280)} style={[styles.tagline, { color: c.foreground }]}>
+              <Animated.Text entering={FadeInDown.delay(220)} style={[styles.tagline, { color: c.foreground }]}>
                 Bridge the distance,{'\n'}strengthen the bond
               </Animated.Text>
-              <Animated.View entering={FadeInDown.delay(360)} style={styles.demoNote}>
+              <Animated.View entering={FadeInDown.delay(300)} style={styles.demoNote}>
                 <OnDevicePill />
                 <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19, color: c.mutedForeground, textAlign: 'center' }}>
                   Demo account · no text message will be sent
@@ -115,9 +114,9 @@ export default function Onboarding() {
                     <View style={[styles.roleIcon, { backgroundColor: on ? 'rgba(255,249,238,0.18)' : c.goldSoft }]}>
                       <Feather name={r.icon} size={22} color={on ? c.accent : c.secondaryForeground} />
                     </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={{ fontFamily: fonts.display, fontSize: 20, color: on ? c.primaryForeground : c.foreground }}>{r.title}</Text>
-                      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, color: on ? c.primaryForeground : c.mutedForeground }}>{r.line}</Text>
+                      <View style={{ flex: 1, minWidth: 0 }}>
+                       <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 24, flexShrink: 1, color: on ? c.primaryForeground : c.foreground }}>{r.title}</Text>
+                       <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, lineHeight: 20, flexShrink: 1, color: on ? c.primaryForeground : c.mutedForeground }}>{r.line}</Text>
                     </View>
                     <Feather name={on ? 'check-circle' : 'circle'} size={22} color={on ? c.accent : c.border} />
                   </PressScale>
@@ -127,9 +126,9 @@ export default function Onboarding() {
             </View>
 
             <View style={[styles.sampleRow, { backgroundColor: c.muted }]}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, color: c.foreground }}>Show a sample family</Text>
-                <Text style={{ fontFamily: fonts.body, fontSize: 13, color: c.mutedForeground }}>Demo relatives and posts, clearly labeled. Remove them any time in Settings.</Text>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, lineHeight: 20, flexShrink: 1, color: c.foreground }}>Show a sample family</Text>
+                <Text style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 19, flexShrink: 1, color: c.mutedForeground }}>Demo relatives and posts, clearly labeled. Remove them any time in Settings.</Text>
               </View>
               <Switch value={samples} onValueChange={setSamples} trackColor={{ true: c.primary, false: c.border }} thumbColor={c.card} accessibilityLabel="Show sample family" />
             </View>
@@ -147,21 +146,20 @@ export default function Onboarding() {
 
 const styles = StyleSheet.create({
   sun: { position: 'absolute', width: 420, height: 420, borderRadius: 210, top: -180, right: -160 },
-  icon: { width: 124, height: 124, borderRadius: 32 },
-  iconWrap: { width: 144, height: 144, borderRadius: 48, alignItems: 'center', justifyContent: 'center' },
   welcome: { flex: 1, justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, paddingBottom: 8, gap: 24 },
-  welcomeCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22, width: '100%' },
+  welcomeCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18, width: '100%' },
+  logoWrap: { width: '100%', alignItems: 'center', justifyContent: 'center' },
+  logo: { width: '100%', maxWidth: 292, aspectRatio: 512 / 514 },
   demoNote: { alignItems: 'center', gap: 8, maxWidth: 300 },
-  brand: { fontFamily: fonts.bodyBlack, fontSize: 36, letterSpacing: -0.5, textAlign: 'center' },
   hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, letterSpacing: -1 },
   tagline: { fontFamily: fonts.bodyBlack, fontSize: 26, lineHeight: 34, textAlign: 'center', letterSpacing: -0.4 },
   sub: { fontFamily: fonts.body, fontSize: 17, lineHeight: 25 },
   deviceCard: { borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 },
   cta: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 60, borderRadius: 999 },
-  ctaText: { fontFamily: fonts.bodyBlack, fontSize: 18 },
-  title: { fontFamily: fonts.display, fontSize: 32, lineHeight: 38, letterSpacing: -0.6 },
+  ctaText: { fontFamily: fonts.bodyBlack, fontSize: 18, lineHeight: 24, flexShrink: 1, textAlign: 'center' },
+  title: { fontFamily: fonts.display, fontSize: 30, lineHeight: 36, letterSpacing: -0.5, flexShrink: 1 },
   label: { fontFamily: fonts.bodyBlack, fontSize: 15 },
-  input: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 16, minHeight: 56, fontFamily: fonts.bodySemi, fontSize: 18 },
+  input: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, minHeight: 56, minWidth: 0, fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 24, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   err: { fontFamily: fonts.bodySemi, fontSize: 13 },
   role: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 20, borderWidth: 1.5 },
   roleIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },

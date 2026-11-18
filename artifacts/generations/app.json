@@ -37,7 +37,7 @@
     },
     "backgroundColor": "#FBF3E4",
     "splash": {
-      "image": "./assets/images/icon.png",
+      "image": "./assets/images/generations-logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#FBF3E4"
     }
