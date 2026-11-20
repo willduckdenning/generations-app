@@ -44,7 +44,7 @@ export default function FeedScreen() {
                   <PressScale key={q.k} onPress={() => router.push({ pathname: '/compose', params: { mode: q.k } })} testID={`compose-${q.k}`}
                     style={[styles.quick, { backgroundColor: i === 0 ? c.primary : i === 1 ? c.goldSoft : c.terracottaSoft }]} accessibilityRole="button" accessibilityLabel={`New ${q.label} post`}>
                     <Feather name={q.icon} size={20} color={i === 0 ? c.accent : i === 1 ? c.secondaryForeground : c.terracotta} />
-                    <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, color: i === 0 ? c.primaryForeground : c.foreground }}>{q.label}</Text>
+                    <Text style={{ flex: 1, minWidth: 0, fontFamily: fonts.bodyBlack, fontSize: 15, lineHeight: 20, textAlign: 'center', color: i === 0 ? c.primaryForeground : c.foreground }}>{q.label}</Text>
                   </PressScale>
                 ))}
               </View>
@@ -62,5 +62,5 @@ export default function FeedScreen() {
 const styles = StyleSheet.create({
   callButton: { alignSelf: 'flex-start', minHeight: 48, borderRadius: 24, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   quickRow: { flexDirection: 'row', gap: 10 },
-  quick: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 54, borderRadius: 18 },
+  quick: { flex: 1, flexBasis: 0, minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 58, borderRadius: 18, paddingHorizontal: 8 },
 });
