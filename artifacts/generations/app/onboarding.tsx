@@ -64,7 +64,7 @@ export default function Onboarding() {
               </Animated.Text>
               <Animated.View entering={FadeInDown.delay(300)} style={styles.demoNote}>
                 <OnDevicePill />
-                <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 19, color: c.mutedForeground, textAlign: 'center' }}>
+                <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, color: c.mutedForeground, textAlign: 'center' }}>
                   Demo account · no text message will be sent
                 </Text>
               </Animated.View>
@@ -80,26 +80,26 @@ export default function Onboarding() {
               <Feather name="chevron-left" size={20} color={c.primary} />
               <Text style={{ fontFamily: fonts.bodyBold, color: c.primary, fontSize: 15 }}>Back</Text>
             </Pressable>
-            <Text style={[styles.title, { color: c.foreground }]}>Create your place in the family.</Text>
+              <Text style={[styles.title, { color: c.foreground }]}>Create your place in the family.</Text>
 
             <View style={{ gap: 8 }}>
               <Text style={[styles.label, { color: c.foreground }]}>Phone number</Text>
-              <TextInput value={phone} onChangeText={setPhone} placeholder="Use a test number" placeholderTextColor={c.mutedForeground} keyboardType="phone-pad" returnKeyType="next" maxLength={20}
+              <TextInput value={phone} onChangeText={setPhone} placeholder="Use a test number" placeholderTextColor={c.mutedForeground} allowFontScaling keyboardType="phone-pad" returnKeyType="next" maxLength={20}
                 style={[styles.input, { backgroundColor: c.card, borderColor: touched && !phoneOk ? c.destructive : c.border, color: c.foreground }]} testID="phone-input" accessibilityLabel="Demo phone number" />
-              <Text style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: c.mutedForeground }}>Demo only: no SMS is sent, and this number is saved on this device. Use a test number, not your real number.</Text>
+              <Text style={{ fontFamily: fonts.body, fontSize: 13, color: c.mutedForeground }}>Demo only: no SMS is sent, and this number is saved on this device. Use a test number, not your real number.</Text>
               {touched && !phoneOk ? <Text style={[styles.err, { color: c.destructive }]}>Enter a valid demo number with at least 7 digits.</Text> : null}
             </View>
 
             <View style={{ gap: 8 }}>
               <Text style={[styles.label, { color: c.foreground }]}>Your first name</Text>
-              <TextInput value={name} onChangeText={setName} placeholder="e.g. Rosa" placeholderTextColor={c.mutedForeground} autoCapitalize="words" returnKeyType="next" maxLength={30}
+              <TextInput value={name} onChangeText={setName} placeholder="e.g. Rosa" placeholderTextColor={c.mutedForeground} allowFontScaling autoCapitalize="words" returnKeyType="next" maxLength={30}
                 style={[styles.input, { backgroundColor: c.card, borderColor: touched && !nameOk ? c.destructive : c.border, color: c.foreground }]} testID="name-input" accessibilityLabel="Your first name" />
               {touched && !nameOk ? <Text style={[styles.err, { color: c.destructive }]}>Please add your first name.</Text> : null}
             </View>
 
             <View style={{ gap: 8 }}>
               <Text style={[styles.label, { color: c.foreground }]}>Family circle name</Text>
-              <TextInput value={circle} onChangeText={setCircle} placeholder="e.g. The Okafor Family" placeholderTextColor={c.mutedForeground} autoCapitalize="words" returnKeyType="done" maxLength={40}
+              <TextInput value={circle} onChangeText={setCircle} placeholder="e.g. The Okafor Family" placeholderTextColor={c.mutedForeground} allowFontScaling autoCapitalize="words" returnKeyType="done" maxLength={40}
                 style={[styles.input, { backgroundColor: c.card, borderColor: touched && !circleOk ? c.destructive : c.border, color: c.foreground }]} testID="circle-input" accessibilityLabel="Family circle name" />
               {touched && !circleOk ? <Text style={[styles.err, { color: c.destructive }]}>Give your circle a name. You can change it later.</Text> : null}
             </View>
@@ -115,8 +115,8 @@ export default function Onboarding() {
                       <Feather name={r.icon} size={22} color={on ? c.accent : c.secondaryForeground} />
                     </View>
                       <View style={{ flex: 1, minWidth: 0 }}>
-                       <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 24, flexShrink: 1, color: on ? c.primaryForeground : c.foreground }}>{r.title}</Text>
-                       <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, lineHeight: 20, flexShrink: 1, color: on ? c.primaryForeground : c.mutedForeground }}>{r.line}</Text>
+                       <Text style={{ fontFamily: fonts.display, fontSize: 20, flexShrink: 1, color: on ? c.primaryForeground : c.foreground }}>{r.title}</Text>
+                        <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, flexShrink: 1, color: on ? c.primaryForeground : c.mutedForeground }}>{r.line}</Text>
                     </View>
                     <Feather name={on ? 'check-circle' : 'circle'} size={22} color={on ? c.accent : c.border} />
                   </PressScale>
@@ -127,8 +127,8 @@ export default function Onboarding() {
 
             <View style={[styles.sampleRow, { backgroundColor: c.muted }]}>
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, lineHeight: 20, flexShrink: 1, color: c.foreground }}>Show a sample family</Text>
-                <Text style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 19, flexShrink: 1, color: c.mutedForeground }}>Demo relatives and posts, clearly labeled. Remove them any time in Settings.</Text>
+                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, flexShrink: 1, color: c.foreground }}>Show a sample family</Text>
+                <Text style={{ fontFamily: fonts.body, fontSize: 13, flexShrink: 1, color: c.mutedForeground }}>Demo relatives and posts, clearly labeled. Remove them any time in Settings.</Text>
               </View>
               <Switch value={samples} onValueChange={setSamples} trackColor={{ true: c.primary, false: c.border }} thumbColor={c.card} accessibilityLabel="Show sample family" />
             </View>
@@ -152,14 +152,14 @@ const styles = StyleSheet.create({
   logo: { width: '100%', maxWidth: 292, aspectRatio: 512 / 514 },
   demoNote: { alignItems: 'center', gap: 8, maxWidth: 300 },
   hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, letterSpacing: -1 },
-  tagline: { fontFamily: fonts.bodyBlack, fontSize: 26, lineHeight: 34, textAlign: 'center', letterSpacing: -0.4 },
+  tagline: { fontFamily: fonts.bodyBlack, fontSize: 26, textAlign: 'center', letterSpacing: -0.4 },
   sub: { fontFamily: fonts.body, fontSize: 17, lineHeight: 25 },
   deviceCard: { borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 },
   cta: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 60, borderRadius: 999 },
-  ctaText: { fontFamily: fonts.bodyBlack, fontSize: 18, lineHeight: 24, flexShrink: 1, textAlign: 'center' },
-  title: { fontFamily: fonts.display, fontSize: 30, lineHeight: 36, letterSpacing: -0.5, flexShrink: 1 },
+  ctaText: { fontFamily: fonts.bodyBlack, fontSize: 18, flexShrink: 1, textAlign: 'center' },
+  title: { fontFamily: fonts.display, fontSize: 30, letterSpacing: -0.5, flexShrink: 1 },
   label: { fontFamily: fonts.bodyBlack, fontSize: 15 },
-  input: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, minHeight: 56, minWidth: 0, fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 24, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
+  input: { borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, minHeight: 56, minWidth: 0, fontFamily: fonts.bodySemi, fontSize: 18, textAlign: 'center', textAlignVertical: 'center' },
   err: { fontFamily: fonts.bodySemi, fontSize: 13 },
   role: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 20, borderWidth: 1.5 },
   roleIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },

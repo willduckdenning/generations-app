@@ -106,7 +106,7 @@ export function ReminderEditor({
         <View style={{ gap: 8 }}>
           <Text style={[styles.label, { color: c.foreground }]}>Care category</Text>
           <PressScale onPress={() => setShowCategories((open) => !open)} style={[styles.selectButton, { backgroundColor: c.background, borderColor: c.border }]} accessibilityRole="button" accessibilityLabel={`Care category, ${category}`}>
-            <Text style={{ flex: 1, fontFamily: fonts.bodyBold, fontSize: 16, color: c.foreground }}>{category}</Text>
+            <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: 16, color: c.foreground }}>{category}</Text>
             <Feather name={showCategories ? 'chevron-up' : 'chevron-down'} size={19} color={c.primary} />
           </PressScale>
           {showCategories ? (
@@ -114,14 +114,14 @@ export function ReminderEditor({
               {CARE_CATEGORIES.map((item) => (
                 <Pressable key={item} onPress={() => { setCategory(item); setShowCategories(false); }} accessibilityRole="radio" accessibilityState={{ selected: item === category }} testID={`care-category-${item.toLowerCase().replace(/[^a-z]+/g, '-')}`}
                   style={[styles.dropdownRow, { backgroundColor: item === category ? c.greenSoft : 'transparent' }]}>
-                  <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: c.foreground }}>{item}</Text>
+                  <Text style={{ minWidth: 0, flexShrink: 1, fontFamily: fonts.bodySemi, fontSize: 15, color: c.foreground }}>{item}</Text>
                   {item === category ? <Feather name="check" size={17} color={c.primary} /> : null}
                 </Pressable>
               ))}
             </View>
           ) : null}
           {category === 'Custom' ? (
-            <TextInput value={customCategory} onChangeText={setCustomCategory} placeholder="Name your category" placeholderTextColor={c.mutedForeground} maxLength={40}
+            <TextInput value={customCategory} onChangeText={setCustomCategory} placeholder="Name your category" placeholderTextColor={c.mutedForeground} allowFontScaling maxLength={40}
               style={[styles.input, { backgroundColor: c.background, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Custom care category" testID="custom-care-category" />
           ) : null}
         </View>
@@ -130,15 +130,15 @@ export function ReminderEditor({
       <View style={{ gap: 8 }}>
         <Text style={[styles.label, { color: c.foreground }]}>{kind === 'care' ? 'What needs to happen?' : 'Reminder title'}</Text>
         <TextInput value={title} onChangeText={setTitle} placeholder={kind === 'duo' ? 'e.g. Call Grandma after dinner' : kind === 'care' ? 'e.g. Pick up the prescription' : 'e.g. Family dinner'}
-          placeholderTextColor={c.mutedForeground} maxLength={80} returnKeyType="next"
+          placeholderTextColor={c.mutedForeground} allowFontScaling maxLength={80} returnKeyType="next"
           style={[styles.input, { backgroundColor: c.background, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Reminder title" testID="reminder-title" />
       </View>
 
       <View style={{ gap: 8 }}>
         <Text style={[styles.label, { color: c.foreground }]}>Date and time</Text>
-        <TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={c.mutedForeground} keyboardType="numbers-and-punctuation" maxLength={10} returnKeyType="next"
+        <TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={c.mutedForeground} allowFontScaling keyboardType="numbers-and-punctuation" maxLength={10} returnKeyType="next"
           style={[styles.input, { backgroundColor: c.background, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Reminder date, year month day" testID="reminder-date" />
-        <TextInput value={times} onChangeText={setTimes} placeholder="09:00 or 09:00, 18:00" placeholderTextColor={c.mutedForeground} keyboardType="numbers-and-punctuation" maxLength={40} returnKeyType="done"
+        <TextInput value={times} onChangeText={setTimes} placeholder="09:00 or 09:00, 18:00" placeholderTextColor={c.mutedForeground} allowFontScaling keyboardType="numbers-and-punctuation" maxLength={40} returnKeyType="done"
           style={[styles.input, { backgroundColor: c.background, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Reminder time or times" testID="reminder-times" />
         <Text style={[styles.helper, { color: c.mutedForeground }]}>
           {customTimesAllowed ? 'Use 24-hour time. Add multiple times separated by commas.' : 'Connect uses one fixed time. Family and Care plans can add custom times.'}
@@ -156,7 +156,7 @@ export function ReminderEditor({
             return (
               <PressScale key={day.value} onPress={() => toggleDay(day.value)} accessibilityRole="checkbox" accessibilityLabel={day.full} accessibilityState={{ checked: selected }} testID={`repeat-day-${day.value}`}
                 style={[styles.dayChip, { backgroundColor: selected ? c.primary : c.background, borderColor: selected ? c.primary : c.border }]}>
-                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: selected ? c.primaryForeground : c.foreground }}>{day.short}</Text>
+                <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, fontSize: 12, color: selected ? c.primaryForeground : c.foreground }}>{day.short}</Text>
               </PressScale>
             );
           })}
@@ -171,7 +171,7 @@ export function ReminderEditor({
             return (
               <PressScale key={member.id} onPress={() => setDuoMemberId(member.id)} accessibilityRole="radio" accessibilityState={{ selected }} testID={`duo-member-${member.id}`}
                 style={[styles.personRow, { backgroundColor: selected ? c.greenSoft : c.background, borderColor: selected ? c.primary : c.border }]}>
-                <Text style={{ flex: 1, fontFamily: fonts.bodyBold, fontSize: 15, color: c.foreground }}>{member.name}</Text>
+                <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: 15, color: c.foreground }}>{member.name}</Text>
                 <Feather name={selected ? 'check-circle' : 'circle'} size={19} color={selected ? c.primary : c.mutedForeground} />
               </PressScale>
             );
@@ -190,7 +190,7 @@ export function ReminderEditor({
                 return (
                   <PressScale key={mode} onPress={() => setRecipientMode(mode)} accessibilityRole="radio" accessibilityState={{ selected }} testID={`recipients-${mode}`}
                     style={[styles.choiceChip, { backgroundColor: selected ? c.primary : c.background, borderColor: selected ? c.primary : c.border }]}>
-                    <Text style={{ fontFamily: fonts.bodyBold, color: selected ? c.primaryForeground : c.foreground }}>{mode === 'all' ? 'Everyone' : 'Choose people'}</Text>
+                    <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBold, color: selected ? c.primaryForeground : c.foreground }}>{mode === 'all' ? 'Everyone' : 'Choose people'}</Text>
                   </PressScale>
                 );
               })}
@@ -202,7 +202,7 @@ export function ReminderEditor({
                   return (
                     <PressScale key={person.id} onPress={() => toggleId(recipientIds, person.id, setRecipientIds)} accessibilityRole="checkbox" accessibilityState={{ checked: selected }} testID={`recipient-${person.id}`}
                       style={[styles.personRow, { backgroundColor: selected ? c.greenSoft : c.background, borderColor: selected ? c.primary : c.border }]}>
-                      <Text style={{ flex: 1, fontFamily: fonts.bodySemi, color: c.foreground }}>{person.id === ME ? 'You' : person.name}</Text>
+                      <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodySemi, color: c.foreground }}>{person.id === ME ? 'You' : person.name}</Text>
                       <Feather name={selected ? 'check-square' : 'square'} size={18} color={selected ? c.primary : c.mutedForeground} />
                     </PressScale>
                   );
@@ -220,7 +220,7 @@ export function ReminderEditor({
                   return (
                     <PressScale key={person.id} onPress={() => toggleId(guestIds, person.id, setGuestIds)} accessibilityRole="checkbox" accessibilityState={{ checked: selected }} testID={`guest-${person.id}`}
                       style={[styles.personRow, { backgroundColor: selected ? c.goldSoft : c.background, borderColor: selected ? c.accent : c.border }]}>
-                      <Text style={{ flex: 1, fontFamily: fonts.bodySemi, color: c.foreground }}>{person.name}</Text>
+                      <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodySemi, color: c.foreground }}>{person.name}</Text>
                       <Feather name={selected ? 'check-square' : 'square'} size={18} color={selected ? c.secondaryForeground : c.mutedForeground} />
                     </PressScale>
                   );
@@ -234,7 +234,7 @@ export function ReminderEditor({
       {kind === 'general' || kind === 'duo' ? (
         <View style={{ gap: 8 }}>
           <Text style={[styles.label, { color: c.foreground }]}>Details (optional)</Text>
-          <TextInput value={note} onChangeText={setNote} placeholder="Add a note" placeholderTextColor={c.mutedForeground} multiline maxLength={240}
+          <TextInput value={note} onChangeText={setNote} placeholder="Add a note" placeholderTextColor={c.mutedForeground} allowFontScaling multiline maxLength={240}
             style={[styles.input, styles.noteInput, { backgroundColor: c.background, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Reminder details" testID="reminder-note" />
         </View>
       ) : null}
@@ -242,10 +242,10 @@ export function ReminderEditor({
       {error ? <Text style={[styles.error, { color: c.destructive }]} accessibilityRole="alert">{error}</Text> : null}
       <View style={styles.actionRow}>
         <PressScale onPress={onCancel} style={[styles.actionButton, { backgroundColor: c.muted }]} testID="reminder-cancel">
-          <Text style={{ fontFamily: fonts.bodyBlack, color: c.foreground }}>Cancel</Text>
+          <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.foreground }}>Cancel</Text>
         </PressScale>
         <PressScale onPress={save} style={[styles.actionButton, { backgroundColor: c.primary }]} accessibilityRole="button" testID="reminder-save">
-          <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>{initial ? 'Save changes' : 'Save reminder'}</Text>
+          <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>{initial ? 'Save changes' : 'Save reminder'}</Text>
         </PressScale>
       </View>
     </View>
@@ -255,20 +255,20 @@ export function ReminderEditor({
 const styles = StyleSheet.create({
   form: { borderWidth: 1, borderRadius: 22, padding: 16, gap: 16 },
   formHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  formTitle: { fontFamily: fonts.display, fontSize: 22 },
+  formTitle: { fontFamily: fonts.display, fontSize: 22, flexShrink: 1 },
   label: { fontFamily: fonts.bodyBlack, fontSize: 15 },
-  helper: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
-  input: { minWidth: 0, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 12, minHeight: 52, fontFamily: fonts.bodySemi, fontSize: 16, lineHeight: 22, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
+  helper: { fontFamily: fonts.body, fontSize: 13 },
+  input: { minWidth: 0, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 12, minHeight: 52, fontFamily: fonts.bodySemi, fontSize: 16, textAlign: 'center', textAlignVertical: 'center' },
   noteInput: { minHeight: 76, textAlign: 'left', textAlignVertical: 'top', paddingTop: 12 },
   selectButton: { minHeight: 52, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center' },
   dropdown: { borderWidth: 1, borderRadius: 15, overflow: 'hidden' },
   dropdownRow: { minHeight: 46, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  dayRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 5 },
-  dayChip: { flex: 1, minHeight: 40, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  choiceRow: { flexDirection: 'row', gap: 8 },
-  choiceChip: { minHeight: 44, borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
+  dayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
+  dayChip: { flexGrow: 1, flexBasis: '28%', minHeight: 40, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  choiceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  choiceChip: { flexGrow: 1, flexShrink: 1, minWidth: 0, minHeight: 44, borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
   personRow: { minHeight: 46, borderWidth: 1, borderRadius: 13, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  actionRow: { flexDirection: 'row', gap: 10 },
-  actionButton: { flex: 1, minHeight: 54, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
-  error: { fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 18 },
+  actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  actionButton: { flex: 1, minWidth: 0, minHeight: 54, borderRadius: 999, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
+  error: { fontFamily: fonts.bodyBold, fontSize: 13 },
 });

@@ -21,21 +21,21 @@ function EditableField({ label, value, onSave, testID }: { label: string; value:
       <Text style={[styles.label, { color: c.mutedForeground }]}>{label}</Text>
       {editing ? (
         <View style={{ gap: 10 }}>
-          <TextInput value={draft} onChangeText={setDraft} autoFocus maxLength={40} accessibilityLabel={label} testID={`${testID}-input`}
+          <TextInput value={draft} onChangeText={setDraft} autoFocus allowFontScaling maxLength={40} accessibilityLabel={label} testID={`${testID}-input`}
             style={[styles.input, { borderColor: ok ? c.primary : c.destructive, color: c.foreground, backgroundColor: c.background }]} />
           {!ok ? <Text style={{ fontFamily: fonts.bodySemi, color: c.destructive, fontSize: 13 }}>This cannot be empty.</Text> : null}
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <PressScale onPress={() => { setDraft(value); setEditing(false); }} style={[styles.smallBtn, { backgroundColor: c.muted }]}>
-              <Text style={{ fontFamily: fonts.bodyBlack, color: c.foreground }}>Cancel</Text>
+              <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.foreground }}>Cancel</Text>
             </PressScale>
             <PressScale disabled={!ok} onPress={() => { onSave(draft.trim()); setEditing(false); haptic.success(); }} style={[styles.smallBtn, { backgroundColor: c.primary }]} testID={`${testID}-save`}>
-              <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Save</Text>
+              <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Save</Text>
             </PressScale>
           </View>
         </View>
       ) : (
         <PressScale onPress={() => { setDraft(value); setEditing(true); }} style={[styles.fieldRow, { backgroundColor: c.background }]} accessibilityLabel={`Edit ${label}`} testID={`${testID}-edit`}>
-          <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 23, color: c.foreground }} numberOfLines={2}>{value}</Text>
+          <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: 18, color: c.foreground }}>{value}</Text>
           <Feather name="edit-2" size={18} color={c.primary} />
         </PressScale>
       )}
@@ -61,9 +61,9 @@ export function SettingsView() {
     <View style={{ gap: 18 }}>
       <View style={[styles.hero, { backgroundColor: c.primary }]}>
         <Avatar member={me ?? undefined} size={64} />
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 26, color: c.primaryForeground }}>{profile.name}</Text>
-          <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: c.goldSoft }}>{roleLabel[profile.role]} · {profile.phone || 'Demo profile'}</Text>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={{ flexShrink: 1, fontFamily: fonts.display, fontSize: 26, color: c.primaryForeground }}>{profile.name}</Text>
+          <Text style={{ flexShrink: 1, fontFamily: fonts.bodySemi, fontSize: 15, color: c.goldSoft }}>{roleLabel[profile.role]} · {profile.phone || 'Demo profile'}</Text>
         </View>
         <Image source={require('@/assets/images/icon.png')} style={{ width: 44, height: 44, borderRadius: 12 }} />
       </View>
@@ -88,7 +88,7 @@ export function SettingsView() {
           {familyRooms.length} room{familyRooms.length === 1 ? '' : 's'} on this device{activeFamily ? ` · Active: ${activeFamily.name} · ${activeFamily.code}` : ''}.
         </Text>
         <PressScale onPress={() => router.push('/family')} style={[styles.smallBtn, { backgroundColor: c.primary, alignSelf: 'flex-start' }]} testID="manage-family">
-          <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Create or join family</Text>
+          <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Create or join family</Text>
         </PressScale>
       </View>
 
@@ -100,7 +100,7 @@ export function SettingsView() {
           return (
             <PressScale key={r} onPress={() => switchRole(r)} accessibilityRole="radio" accessibilityState={{ selected: on }} testID={`switch-${r}`}
               style={[styles.roleRow, { backgroundColor: on ? c.greenSoft : c.background, borderColor: on ? c.primary : c.border }]}>
-              <Text style={{ flex: 1, fontFamily: fonts.bodyBlack, fontSize: 18, color: on ? c.primary : c.foreground }}>{roleLabel[r]}</Text>
+              <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBlack, fontSize: 18, color: on ? c.primary : c.foreground }}>{roleLabel[r]}</Text>
               {on ? <Feather name="check" size={20} color={c.primary} /> : null}
             </PressScale>
           );
@@ -121,7 +121,7 @@ export function SettingsView() {
               removeSamples(); haptic.success();
             })}
               style={[styles.smallBtn, { backgroundColor: c.card, alignSelf: 'flex-start' }]} testID="remove-samples">
-              <Text style={{ fontFamily: fonts.bodyBlack, color: c.foreground }}>Remove sample family</Text>
+              <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.foreground }}>Remove sample family</Text>
             </PressScale>
           </>
         ) : null}
@@ -136,7 +136,7 @@ export function SettingsView() {
             try { await resetAll(); router.replace('/onboarding'); } catch (e) { setResetError(e instanceof Error ? e.message : 'Could not erase data.'); if (e instanceof Error && e.message.startsWith('Your data was erased')) router.replace('/onboarding'); }
           })}
           style={[styles.smallBtn, { backgroundColor: c.terracottaSoft, alignSelf: 'flex-start' }]} testID="reset">
-          <Text style={{ fontFamily: fonts.bodyBlack, color: c.destructive }}>Erase and start over</Text>
+          <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.destructive }}>Erase and start over</Text>
         </PressScale>
       </View>
     </View>
@@ -148,9 +148,9 @@ const styles = StyleSheet.create({
   section: { borderWidth: 1, borderRadius: 22, padding: 16, gap: 12 },
   label: { fontFamily: fonts.bodyBold, fontSize: 13, letterSpacing: 0.4 },
   h: { fontFamily: fonts.display, fontSize: 20 },
-  p: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
-  input: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, minHeight: 52, minWidth: 0, fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 24, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
+  p: { fontFamily: fonts.body, fontSize: 15 },
+  input: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, minHeight: 52, minWidth: 0, fontFamily: fonts.bodyBold, fontSize: 18, textAlign: 'center', textAlignVertical: 'center' },
   fieldRow: { flexDirection: 'row', alignItems: 'center', borderRadius: 14, paddingHorizontal: 14, minHeight: 52 },
-  smallBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, alignItems: 'center' },
+  smallBtn: { maxWidth: '100%', minWidth: 0, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 999, alignItems: 'center' },
   roleRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: 16, paddingHorizontal: 16, minHeight: 56 },
 });

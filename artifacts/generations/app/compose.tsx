@@ -52,7 +52,7 @@ export default function Compose() {
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <KeyboardAwareScrollViewCompat contentContainerStyle={{ padding: 20, gap: 16, paddingBottom: insets.bottom + webBottom + 30 }} keyboardShouldPersistTaps="handled" bottomOffset={20}>
-        <TextInput value={text} onChangeText={setText} autoFocus={mode === 'text'} multiline maxLength={2000}
+        <TextInput value={text} onChangeText={setText} autoFocus={mode === 'text'} allowFontScaling multiline maxLength={2000}
           placeholder={att ? 'Add a caption (optional)' : 'What happened today?'} placeholderTextColor={c.mutedForeground}
           style={[styles.input, { backgroundColor: c.card, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Post text" testID="compose-input" />
 
@@ -84,7 +84,7 @@ export default function Compose() {
             ] as const).map((b) => (
               <PressScale key={b.k} onPress={b.on} style={[styles.tool, { backgroundColor: b.k === 'mic' ? c.terracottaSoft : c.goldSoft, borderColor: mode === (b.k === 'mic' ? 'audio' : b.k === 'camera' ? 'photo' : '') ? c.primary : 'transparent' }]} testID={`compose-${b.k}`} accessibilityRole="button">
                 <Feather name={b.icon} size={22} color={b.k === 'mic' ? c.terracotta : c.secondaryForeground} />
-                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: c.foreground }}>{b.label}</Text>
+                <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 14, flexShrink: 1, textAlign: 'center', color: c.foreground }}>{b.label}</Text>
               </PressScale>
             ))}
           </View>
@@ -101,10 +101,10 @@ export default function Compose() {
 }
 
 const styles = StyleSheet.create({
-  input: { minHeight: 130, minWidth: 0, borderWidth: 1.5, borderRadius: 20, padding: 16, fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 25, includeFontPadding: false, textAlign: 'left', textAlignVertical: 'top' },
+  input: { minHeight: 130, minWidth: 0, borderWidth: 1.5, borderRadius: 20, padding: 16, fontFamily: fonts.bodySemi, fontSize: 18, textAlign: 'left', textAlignVertical: 'top' },
   preview: { width: '100%', aspectRatio: 4 / 3, borderRadius: 20 },
   remove: { position: 'absolute', top: 10, right: 10, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   audioBox: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 20, borderWidth: 1 },
-  tool: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 78, borderRadius: 20, borderWidth: 2 },
+  tool: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 78, borderRadius: 20, borderWidth: 2, paddingHorizontal: 4 },
   post: { minHeight: 58, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });

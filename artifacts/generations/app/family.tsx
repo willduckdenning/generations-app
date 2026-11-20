@@ -75,8 +75,8 @@ export default function FamilyScreen() {
               <View style={styles.roomHeading}>
                 <View style={[styles.roomIcon, { backgroundColor: c.greenSoft }]}><Feather name="users" size={20} color={c.primary} /></View>
                   <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-                   <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 24, flexShrink: 1, color: c.foreground }} numberOfLines={2}>{room.name}</Text>
-                   <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 18, flexShrink: 1, color: c.mutedForeground }} numberOfLines={2}>{room.members.length + 1} demo members · code {room.code}</Text>
+                    <Text style={{ fontFamily: fonts.display, fontSize: 20, flexShrink: 1, color: c.foreground }}>{room.name}</Text>
+                    <Text style={{ fontFamily: fonts.bodySemi, fontSize: 13, flexShrink: 1, color: c.mutedForeground }}>{room.members.length + 1} demo members · code {room.code}</Text>
                 </View>
                 {active ? <Feather name="check-circle" size={22} color={c.primary} /> : null}
               </View>
@@ -103,7 +103,7 @@ export default function FamilyScreen() {
             <Feather name="plus-circle" size={22} color={c.primary} />
             <Text style={[styles.sectionTitle, { color: c.foreground }]}>Create a family room</Text>
           </View>
-          <TextInput value={newName} onChangeText={setNewName} placeholder="Family room name" placeholderTextColor={c.mutedForeground} maxLength={40}
+          <TextInput value={newName} onChangeText={setNewName} placeholder="Family room name" placeholderTextColor={c.mutedForeground} allowFontScaling maxLength={40}
             style={[styles.input, { color: c.foreground, backgroundColor: c.background, borderColor: c.border }]} accessibilityLabel="New family room name" testID="new-family-name" />
           <Text style={[styles.hint, { color: c.mutedForeground }]}>Creates a local demo room with labeled sample relatives and a shareable code.</Text>
           <PressScale onPress={create} style={[styles.action, { backgroundColor: c.primary }]} testID="create-family">
@@ -116,7 +116,7 @@ export default function FamilyScreen() {
             <Feather name="log-in" size={22} color={c.primary} />
             <Text style={[styles.sectionTitle, { color: c.foreground }]}>Join with a room code</Text>
           </View>
-          <TextInput value={joinCode} onChangeText={setJoinCode} placeholder="Enter a room code" placeholderTextColor={c.mutedForeground} autoCapitalize="characters" maxLength={20}
+          <TextInput value={joinCode} onChangeText={setJoinCode} placeholder="Enter a room code" placeholderTextColor={c.mutedForeground} allowFontScaling autoCapitalize="characters" maxLength={20}
             style={[styles.input, { color: c.foreground, backgroundColor: c.background, borderColor: c.border }]} accessibilityLabel="Family room code" testID="family-code" />
           <Text style={[styles.hint, { color: c.foreground }]}>For a preview, try the shared sample code GEN-DEMO. Other codes work only if that room was created on this device.</Text>
           <PressScale onPress={join} style={[styles.action, { backgroundColor: c.primary }]} testID="join-family">
@@ -126,7 +126,7 @@ export default function FamilyScreen() {
 
         <View style={[styles.note, { backgroundColor: c.terracottaSoft }]}>
           <Feather name="info" size={18} color={c.terracotta} />
-          <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.foreground }}>
+          <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.body, fontSize: 14, color: c.foreground }}>
             Room codes are a prototype only. They are not registered with a server, so sharing a code cannot add someone on another phone yet.
           </Text>
         </View>
@@ -136,18 +136,18 @@ export default function FamilyScreen() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: fonts.display, fontSize: 30, lineHeight: 36 },
-  body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
+  title: { fontFamily: fonts.display, fontSize: 30, flexShrink: 1 },
+  body: { fontFamily: fonts.body, fontSize: 15 },
   room: { borderWidth: 1.5, borderRadius: 22, padding: 16, gap: 14 },
   roomHeading: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   roomIcon: { height: 44, width: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   panel: { borderWidth: 1, borderRadius: 22, padding: 16, gap: 12 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  sectionTitle: { fontFamily: fonts.display, fontSize: 20, lineHeight: 24, flex: 1, minWidth: 0, flexShrink: 1 },
-  input: { minHeight: 52, minWidth: 0, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.bodySemi, fontSize: 17, lineHeight: 23, textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
-  hint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19 },
-  action: { minHeight: 48, borderRadius: 999, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
+  sectionTitle: { fontFamily: fonts.display, fontSize: 20, flex: 1, minWidth: 0, flexShrink: 1 },
+  input: { minHeight: 52, minWidth: 0, borderWidth: 1.5, borderRadius: 15, paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.bodySemi, fontSize: 17, textAlign: 'center', textAlignVertical: 'center' },
+  hint: { fontFamily: fonts.body, fontSize: 13 },
+  action: { flex: 1, minWidth: 0, minHeight: 48, borderRadius: 999, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
   iconAction: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   note: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 14, borderRadius: 18 },
 });

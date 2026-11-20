@@ -59,9 +59,9 @@ export default function CareSpaceScreen() {
     <View style={[styles.page, { backgroundColor: c.background }]}>
       <View style={[styles.header, { paddingTop: insets.top + webTop + 8 }]}>
         <BackButton onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)/reminders')} testID="care-back" />
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: c.terracotta, letterSpacing: 0.7 }}>CARE CIRCLE</Text>
-          <Text style={{ fontFamily: fonts.display, fontSize: 26, color: c.foreground }}>Private caregiver space</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 26, flexShrink: 1, color: c.foreground }}>Private caregiver space</Text>
         </View>
         <Avatar member={profile ? { id: ME, name: profile.name, role: profile.role, sample: false } : undefined} size={42} />
       </View>
@@ -74,7 +74,7 @@ export default function CareSpaceScreen() {
             The private caregiver space is a Care-plan demo for the adult who creates it.
           </Text>
           <PressScale onPress={() => router.push('/settings')} style={[styles.cta, { backgroundColor: c.primary }]} testID="care-upgrade">
-            <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>View plans in Settings</Text>
+            <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>View plans in Settings</Text>
             <Feather name="arrow-right" size={18} color={c.primaryForeground} />
           </PressScale>
         </View>
@@ -103,7 +103,7 @@ export default function CareSpaceScreen() {
               <View style={{ gap: 10 }}>
                 <EmptyState icon="users" title="No relatives on this device" body="Create a family room with sample relatives first, then choose who joins this private space." />
                 <PressScale onPress={() => router.push('/family')} style={[styles.cta, { backgroundColor: c.primary }]} testID="care-add-family">
-                  <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Open family rooms</Text>
+                  <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Open family rooms</Text>
                   <Feather name="arrow-right" size={18} color={c.primaryForeground} />
                 </PressScale>
               </View>
@@ -111,7 +111,7 @@ export default function CareSpaceScreen() {
             {error ? <Text style={[styles.error, { color: c.destructive }]} accessibilityRole="alert">{error}</Text> : null}
             {members.length ? (
               <PressScale onPress={createSpace} style={[styles.cta, { backgroundColor: c.primary }]} accessibilityRole="button" testID="create-care-space">
-                <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Create private space</Text>
+                <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Create private space</Text>
                 <Feather name="arrow-right" size={18} color={c.primaryForeground} />
               </PressScale>
             ) : null}
@@ -122,7 +122,7 @@ export default function CareSpaceScreen() {
           <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 10 }}>
             <View style={[styles.privacyBanner, { backgroundColor: c.goldSoft }]}>
               <Feather name="lock" size={17} color={c.secondaryForeground} />
-              <Text style={{ flex: 1, fontFamily: fonts.bodySemi, fontSize: 13, lineHeight: 18, color: c.foreground }}>
+              <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodySemi, fontSize: 13, color: c.foreground }}>
                 Private on this device · {profile?.name} and selected members only
               </Text>
             </View>
@@ -136,7 +136,7 @@ export default function CareSpaceScreen() {
             </View>
             <PressScale onPress={() => router.push({ pathname: '/(tabs)/reminders', params: { kind: 'care' } })} style={[styles.careReminderButton, { backgroundColor: c.terracottaSoft }]} accessibilityRole="button" testID="care-reminder-link">
               <Feather name="calendar" size={18} color={c.terracotta} />
-              <Text style={{ flex: 1, fontFamily: fonts.bodyBlack, color: c.foreground }}>Add a care reminder</Text>
+              <Text style={{ flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBlack, color: c.foreground }}>Add a care reminder</Text>
               <Feather name="arrow-right" size={17} color={c.terracotta} />
             </PressScale>
           </View>
@@ -157,10 +157,10 @@ export default function CareSpaceScreen() {
               {error ? <Text style={[styles.error, { color: c.destructive }]}>{error}</Text> : null}
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <PressScale onPress={() => { setEditingParticipants(false); setError(null); }} style={[styles.smallButton, { backgroundColor: c.muted }]}>
-                  <Text style={{ fontFamily: fonts.bodyBlack, color: c.foreground }}>Cancel</Text>
+                  <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.foreground }}>Cancel</Text>
                 </PressScale>
                 <PressScale onPress={saveParticipants} style={[styles.smallButton, { backgroundColor: c.primary }]} testID="save-care-members">
-                  <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Save</Text>
+                  <Text style={{ flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, color: c.primaryForeground }}>Save</Text>
                 </PressScale>
               </View>
             </View>
@@ -179,10 +179,10 @@ export default function CareSpaceScreen() {
                 return (
                   <View key={message.id} style={{ alignItems: mine ? 'flex-end' : 'flex-start' }}>
                     <View style={[styles.chatBubble, { backgroundColor: mine ? c.primary : c.card, borderColor: c.border }]}>
-                      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, lineHeight: 22, color: mine ? c.primaryForeground : c.foreground }}>{message.text}</Text>
+                      <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, color: mine ? c.primaryForeground : c.foreground }}>{message.text}</Text>
                     </View>
                     <View style={styles.messageMeta}>
-                      <Text style={{ fontFamily: fonts.body, fontSize: 11, color: c.mutedForeground }}>{mine ? 'You · local demo' : 'Family member'} · {new Date(message.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
+                      <Text style={{ minWidth: 0, flexShrink: 1, fontFamily: fonts.body, fontSize: 11, color: c.mutedForeground }}>{mine ? 'You · local demo' : 'Family member'} · {new Date(message.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
                       {mine ? <Pressable onPress={() => deleteCareMessage(message.id)} accessibilityRole="button" accessibilityLabel="Delete private message" testID={`delete-care-message-${message.id}`} hitSlop={8}><Feather name="trash-2" size={13} color={c.mutedForeground} /></Pressable> : null}
                     </View>
                   </View>
@@ -194,7 +194,7 @@ export default function CareSpaceScreen() {
               )}
             </ScrollView>
             <View style={[styles.composer, { borderTopColor: c.border, backgroundColor: c.background, paddingBottom: insets.bottom + webBottom + 10 }]}>
-              <TextInput value={text} onChangeText={setText} placeholder="Message your private care group" placeholderTextColor={c.mutedForeground} multiline maxLength={1000}
+              <TextInput value={text} onChangeText={setText} placeholder="Message your private care group" placeholderTextColor={c.mutedForeground} allowFontScaling multiline maxLength={1000}
                 style={[styles.messageInput, { backgroundColor: c.card, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Private caregiver message" testID="care-message-input" />
               <Pressable onPress={send} disabled={!text.trim()} style={[styles.sendButton, { backgroundColor: text.trim() ? c.primary : c.muted }]} accessibilityRole="button" accessibilityLabel="Send private message" testID="care-message-send">
                 <Feather name="arrow-up" size={21} color={text.trim() ? c.primaryForeground : c.mutedForeground} />
@@ -212,22 +212,22 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingBottom: 12 },
   locked: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28, gap: 14 },
   lockedIcon: { width: 70, height: 70, borderRadius: 35, alignItems: 'center', justifyContent: 'center' },
-  heading: { flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.display, fontSize: 23, lineHeight: 28 },
-  body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
+  heading: { flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.display, fontSize: 23 },
+  body: { fontFamily: fonts.body, fontSize: 15 },
   cta: { alignSelf: 'stretch', minHeight: 54, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   intro: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', padding: 16, borderRadius: 18 },
   memberPicker: { borderWidth: 1, borderRadius: 22, padding: 16, gap: 12 },
   memberRow: { minHeight: 52, borderWidth: 1, borderRadius: 15, padding: 9, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  error: { fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 18 },
+  error: { fontFamily: fonts.bodyBold, fontSize: 13 },
   privacyBanner: { minHeight: 46, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14, flexDirection: 'row', alignItems: 'center', gap: 9 },
   participantHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  participantLabel: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 13 },
+  participantLabel: { flex: 1, minWidth: 0, flexShrink: 1, fontFamily: fonts.bodyBold, fontSize: 13 },
   careReminderButton: { minHeight: 48, borderRadius: 15, paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', gap: 8 },
   editParticipants: { margin: 16, marginBottom: 0, borderWidth: 1, borderRadius: 20, padding: 14, gap: 9 },
   smallButton: { flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   chatBubble: { maxWidth: '84%', borderWidth: 1, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 10 },
   messageMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginHorizontal: 5, marginTop: 3 },
   composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
-  messageInput: { flex: 1, minWidth: 0, minHeight: 46, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 15, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 15, lineHeight: 21, includeFontPadding: false, textAlign: 'left', textAlignVertical: 'top' },
+  messageInput: { flex: 1, minWidth: 0, minHeight: 46, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 15, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 15, textAlign: 'left', textAlignVertical: 'top' },
   sendButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

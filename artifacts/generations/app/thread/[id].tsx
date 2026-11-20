@@ -88,7 +88,7 @@ export default function ThreadScreen() {
                 ) : null}
                 <Pressable onLongPress={mine ? () => remove(item) : undefined} accessibilityHint={mine ? 'Long press to delete' : undefined}
                   style={[styles.bubble, mine ? { backgroundColor: c.primary, borderBottomRightRadius: 6 } : { backgroundColor: c.card, borderColor: c.border, borderWidth: 1, borderBottomLeftRadius: 6 }]}>
-                  {item.kind === 'text' ? <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, lineHeight: 22, color: mine ? c.primaryForeground : c.foreground }}>{item.text}</Text> : null}
+                  {item.kind === 'text' ? <Text style={{ fontFamily: fonts.bodySemi, fontSize: 16, color: mine ? c.primaryForeground : c.foreground }}>{item.text}</Text> : null}
                   {item.kind === 'photo' && item.uri ? (
                     <Pressable onPress={() => setViewer(item.uri!)} accessibilityLabel="Open photo">
                       <Image source={{ uri: item.uri }} style={{ width: 220, height: 220, borderRadius: 14 }} contentFit="cover" />
@@ -119,7 +119,7 @@ export default function ThreadScreen() {
               <Pressable onPress={() => photo('library')} style={[styles.icon, { backgroundColor: c.goldSoft }]} accessibilityLabel="Send a photo from library" testID="thread-library">
                 <Feather name="image" size={20} color={c.secondaryForeground} />
               </Pressable>
-                <TextInput value={text} onChangeText={setText} placeholder="Message in this demo" placeholderTextColor={c.mutedForeground} multiline maxLength={1000}
+                <TextInput value={text} onChangeText={setText} placeholder="Message in this demo" placeholderTextColor={c.mutedForeground} allowFontScaling multiline maxLength={1000}
                 style={[styles.input, { backgroundColor: c.card, borderColor: c.border, color: c.foreground }]} accessibilityLabel="Message" testID="thread-input" />
               {text.trim() ? (
                 <Pressable onPress={send} style={[styles.icon, { backgroundColor: c.primary }]} accessibilityLabel="Send message" testID="thread-send">
@@ -144,5 +144,5 @@ const styles = StyleSheet.create({
   composer: { borderTopWidth: 1, paddingHorizontal: 12, paddingTop: 10, gap: 8 },
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   icon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minWidth: 0, minHeight: 44, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 16, lineHeight: 22, includeFontPadding: false, textAlign: 'left', textAlignVertical: 'top' },
+  input: { flex: 1, minWidth: 0, minHeight: 44, maxHeight: 120, borderWidth: 1, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, fontFamily: fonts.bodySemi, fontSize: 16, textAlign: 'left', textAlignVertical: 'top' },
 });
