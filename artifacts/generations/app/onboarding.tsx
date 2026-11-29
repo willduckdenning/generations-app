@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   welcome: { flex: 1, justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, paddingBottom: 8, gap: 24 },
   welcomeCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18, width: '100%' },
   logoWrap: { width: '100%', alignItems: 'center', justifyContent: 'center' },
-  logo: { width: '100%', maxWidth: 292, aspectRatio: 512 / 514 },
+  logo: { width: '100%', maxWidth: 292, aspectRatio: 252 / 260 },
   demoNote: { alignItems: 'center', gap: 8, maxWidth: 300 },
   hero: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, letterSpacing: -1 },
   tagline: { fontFamily: fonts.bodyBlack, fontSize: 26, textAlign: 'center', letterSpacing: -0.4 },

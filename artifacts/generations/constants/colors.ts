@@ -1,5 +1,5 @@
 // Generations palette: savanna afternoon in a family living room.
-// Forest green (the icon field), giraffe gold, terracotta lamp light, linen cream.
+// Giraffe gold, terracotta lamp light, sunny yellow logo field, linen cream.
 const colors = {
   light: {
     text: '#22301F',
