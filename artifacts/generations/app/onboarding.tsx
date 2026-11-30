@@ -145,7 +145,7 @@ export default function Onboarding() {
 }
 
 const styles = StyleSheet.create({
-  sun: { position: 'absolute', width: 420, height: 420, borderRadius: 210, top: -180, right: -160 },
+  sun: { position: 'absolute', width: 88, height: 88, borderRadius: 44, top: 16, right: 16 },
   welcome: { flex: 1, justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, paddingBottom: 8, gap: 24 },
   welcomeCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18, width: '100%' },
   logoWrap: { width: '100%', alignItems: 'center', justifyContent: 'center' },

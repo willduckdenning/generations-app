@@ -46,7 +46,7 @@ export function PlanSelector({
               testID={`billing-${cycle.id}`}
               style={[styles.cycleOption, { backgroundColor: active ? c.primary : 'transparent' }]}
             >
-              <Text style={{ fontFamily: fonts.bodyBlack, color: active ? c.primaryForeground : c.mutedForeground }}>
+              <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: active ? c.primaryForeground : c.mutedForeground }}>
                 {cycle.label}
               </Text>
             </PressScale>
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   heading: { fontFamily: fonts.display, fontSize: 22 },
   body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
   cycleSwitch: { flexDirection: 'row', borderRadius: 16, padding: 4, gap: 4 },
-  cycleOption: { flex: 1, minHeight: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  cycleOption: { flex: 1, minHeight: 54, paddingHorizontal: 12, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   planCard: { alignSelf: 'stretch', borderWidth: 1.5, borderRadius: 20, padding: 14, gap: 10 },
   planHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   planName: { fontFamily: fonts.display, fontSize: 22 },
