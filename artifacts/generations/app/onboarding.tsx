@@ -45,7 +45,6 @@ export default function Onboarding() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
-      <View pointerEvents="none" style={[styles.sun, { backgroundColor: c.goldSoft }]} />
       <KeyboardAwareScrollViewCompat
         style={{ flex: 1 }}
         contentContainerStyle={{ paddingTop: insets.top + webTop + 24, paddingBottom: insets.bottom + webBottom + 40, paddingHorizontal: 24, flexGrow: 1 }}
@@ -145,7 +144,6 @@ export default function Onboarding() {
 }
 
 const styles = StyleSheet.create({
-  sun: { position: 'absolute', width: 88, height: 88, borderRadius: 44, top: 16, right: 16 },
   welcome: { flex: 1, justifyContent: 'space-between', alignItems: 'center', paddingTop: 24, paddingBottom: 8, gap: 24 },
   welcomeCenter: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18, width: '100%' },
   logoWrap: { width: '100%', alignItems: 'center', justifyContent: 'center' },
