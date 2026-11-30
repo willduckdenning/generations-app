@@ -59,14 +59,32 @@ export default function PhotosScreen() {
         contentContainerStyle={{ paddingHorizontal: 16, gap: 8, paddingBottom: 120 + webBottom }}
         ListHeaderComponent={
           <View style={{ gap: 12, marginBottom: 8 }}>
-            <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={styles.actions}>
               <PressScale onPress={() => add('camera')} style={[styles.btn, { backgroundColor: c.primary }]} testID="photos-camera" accessibilityRole="button">
-                <Feather name="camera" size={18} color={c.accent} />
-                <Text style={{ fontFamily: fonts.bodyBlack, color: c.primaryForeground, fontSize: 15 }}>Camera</Text>
+                <View style={styles.iconSlot}>
+                  <Feather name="camera" size={18} color={c.accent} />
+                </View>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.85}
+                  style={[styles.actionLabel, { color: c.primaryForeground }]}
+                >
+                  Camera
+                </Text>
               </PressScale>
               <PressScale onPress={() => add('library')} style={[styles.btn, { backgroundColor: c.goldSoft }]} testID="photos-library" accessibilityRole="button">
-                <Feather name="image" size={18} color={c.secondaryForeground} />
-                <Text style={{ fontFamily: fonts.bodyBlack, color: c.secondaryForeground, fontSize: 15 }}>From library</Text>
+                <View style={styles.iconSlot}>
+                  <Feather name="image" size={18} color={c.secondaryForeground} />
+                </View>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.85}
+                  style={[styles.actionLabel, { color: c.secondaryForeground }]}
+                >
+                  From library
+                </Text>
               </PressScale>
             </View>
             {denied ? <PermissionNotice what={denied.what} canAskAgain={denied.canAskAgain} onClose={() => setDenied(null)} /> : null}
@@ -88,5 +106,18 @@ export default function PhotosScreen() {
 }
 
 const styles = StyleSheet.create({
-  btn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 50, borderRadius: 16 },
+  actions: { flexDirection: 'row', gap: 10 },
+  btn: {
+    flex: 1,
+    minWidth: 0,
+    paddingHorizontal: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    minHeight: 50,
+    borderRadius: 16,
+  },
+  iconSlot: { flexShrink: 0 },
+  actionLabel: { minWidth: 0, flexShrink: 1, textAlign: 'center', fontFamily: fonts.bodyBlack, fontSize: 15 },
 });
